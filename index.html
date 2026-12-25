@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mahin’s Happy Tub | Handmade self-care</title>
-<meta name="claude:search" content="An online shop for Mahin’s Happy Tub handmade herbal soaps and lip balms. Visitors browse natural ingredients, build gift boxes, add gift sets to a cart and order on WhatsApp. Pastel, playful pages with bubbles, leaves and scroll animations.">
+<meta name="claude:search" content="An online shop for Mahin’s Happy Tub handmade herbal soaps and lip balms. Visitors turn floating 3D soap bars, browse natural ingredients, build gift boxes, add gift sets to a cart and order on WhatsApp. Pastel, playful pages with bubbles, leaves and scroll animations.">
 <meta name="description" content="Handmade soaps, candles, lip balms and self-care treats. Order and track on WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&family=Baloo+2:wght@600;700&family=Nunito:wght@400;700&family=Cinzel:wght@600;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ nav{display:flex;gap:18px}nav a{text-decoration:none;font-weight:600}
 .copy{position:relative;max-width:520px}
 h1{font-size:clamp(2.6rem,8vw,5.2rem);margin-bottom:16px}
 .copy p{font-size:1.15rem;margin-bottom:24px;max-width:40ch}
-#intro{display:none}
+#intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:flex-end;justify-content:center;transition:opacity .7s}
 #intro.done{opacity:0;pointer-events:none}
 #logo{position:absolute;top:14vh;width:100%;text-align:center;font-size:clamp(2.2rem,9vw,5rem);opacity:0;transform:translateY(24px) scale(.9);transition:1s}
 #logo.show{opacity:1;transform:none}
@@ -44,7 +44,7 @@ section{padding:64px 5vw}
 input,select,textarea{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--brown);background:var(--card);color:var(--ink)}
 #search{margin:8px 0 24px;max-width:380px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;perspective:900px}
-.card{background:var(--card);border-radius:28px 28px 16px 16px;padding:14px;box-shadow:0 12px 28px #2f4a381f;transition:transform .15s}
+.card{background:var(--card);border-radius:28px 28px 16px 16px;padding:14px;box-shadow:0 12px 28px #2f4a381f;transition:transform .15s;transform-style:preserve-3d}
 .pic{height:200px;border-radius:20px;background:var(--sage);display:grid;place-items:center;overflow:hidden;width:100%;padding:0}
 .pic img{width:100%;height:100%;object-fit:cover}
 .shape{width:120px;height:82px;border-radius:30px;background:linear-gradient(145deg,#fff4,#0002),var(--c);box-shadow:8px 14px 18px #0003;transform:rotate(-12deg)}
@@ -76,6 +76,7 @@ footer{padding:32px 5vw calc(90px + env(safe-area-inset-bottom));text-align:cent
 .flat #journey{height:auto}.flat #pin{position:static;height:auto}.flat .panel{position:static;opacity:1;visibility:visible;transform:none;padding:32px 5vw}.flat #flood,.flat #stage{display:none}
 @media(max-width:700px){.panel{top:auto;bottom:20px;right:5vw;transform:translateY(16px)}.panel.on{transform:none}#pin h2{font-size:2.5rem}}
 #logoImg{width:min(62vw,300px);border-radius:28px;box-shadow:0 20px 50px #0002}#logo{top:6vh;z-index:2}
+#unpackView,#view3d{height:60vh;min-height:340px;border-radius:32px;background:radial-gradient(circle,#fffaf0,#c9d8c3);touch-action:pan-y;cursor:grab}
 .zoom{display:flex;gap:8px;justify-content:center;margin-top:10px}#soapPick{max-width:320px;margin:8px 0 14px;display:block}
 #makeView{height:52vh;min-height:320px;border-radius:32px;background:linear-gradient(#e8f4ee,#f6ead0);margin:10px 0}progress{width:100%;accent-color:var(--forest)}
 #billItems{display:grid;gap:6px}.li{display:grid;grid-template-columns:1fr 62px 82px;gap:6px;align-items:center;font-size:.9rem}
@@ -85,6 +86,8 @@ footer{padding:32px 5vw calc(90px + env(safe-area-inset-bottom));text-align:cent
 .home h1{font-size:clamp(2.3rem,5.4vw,4.2rem)}.home p{margin-bottom:20px;font-size:1.1rem}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 #spin{position:relative;height:380px;perspective:1100px;touch-action:pan-y;cursor:grab;--s:1}
+#cube{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d}
+#cube i{position:absolute;background-size:cover;background-position:center;backface-visibility:hidden;border-radius:7px}
 .water{position:absolute;left:50%;top:85%;width:260px;height:54px;margin:-27px 0 0 -130px;border-radius:50%;background:radial-gradient(ellipse,#0003,transparent 68%)}
 .water b{position:absolute;inset:0;border:2px solid var(--forest);border-radius:50%;opacity:0;animation:ripple 4s ease-out infinite}
 .water b:nth-child(2){animation-delay:1.33s}.water b:nth-child(3){animation-delay:2.66s}
@@ -159,12 +162,27 @@ footer{padding:32px 5vw calc(90px + env(safe-area-inset-bottom));text-align:cent
 .tl{display:flex;list-style:none;padding:0;margin:12px 0;gap:4px}.tl li{flex:1;text-align:center;font-size:.8rem;border-top:6px solid var(--sage);padding-top:6px}.tl li.on{border-color:var(--forest);font-weight:700}
 .mo{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--sage)}.mo button{padding:8px 14px}
 .paybox{background:var(--bg);border-radius:14px;padding:12px;margin:12px 0;display:grid;gap:8px;justify-items:center}
-#seller{width:min(600px,94vw)}#seller form{max-width:none}
+#seller{width:min(600px,94vw)}#seller form{max-width:none}#prev3d{height:260px;border-radius:20px;background:radial-gradient(circle,#fffaf0,var(--sage));touch-action:pan-y;cursor:grab;margin:10px 0}
 #seller input[type=color]{height:46px;padding:4px}#seller .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #seller .acts{margin:12px 0}#sTabs{margin:8px 0}
 @media(max-width:700px){.lbl{display:none}}
 .home{position:relative}#heroVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;pointer-events:none}.home>div{position:relative}
 #makeVid,#introVid{width:100%;aspect-ratio:16/9;border-radius:24px;background:#000;display:block;margin-bottom:12px;object-fit:cover}#introVid{aspect-ratio:4/3;margin:0}
+/* ===== upgrade: 3D hero, new sections, motion ===== */
+.home>#heroGL{position:absolute;inset:0;pointer-events:none;z-index:0}
+#heroGL{overflow:hidden;--mx:0;--my:0;perspective:900px}
+#heroGL .fs{position:absolute;width:0;height:0;transform:translate(calc(var(--mx)*-40px),calc(var(--my)*-30px)) scale(var(--s));transition:transform .6s ease-out}
+#heroGL .fs>.cb{position:absolute;transform-style:preserve-3d;animation:cspin var(--r) linear infinite,cbob var(--t) ease-in-out var(--d) infinite}
+#heroGL .cb i{position:absolute;background-size:cover;background-position:center;border-radius:6px;backface-visibility:hidden}
+#heroGL .far{filter:blur(1.5px);opacity:.7}
+@keyframes cspin{from{rotate:1 1 .3 0deg}to{rotate:1 1 .3 calc(360deg*var(--dir))}}
+@keyframes cbob{0%,100%{translate:0 0}50%{translate:0 -22px}}
+#heroGL .lf{position:absolute;top:-8%;width:var(--z);height:var(--z);opacity:.75;animation:lfall var(--t) linear var(--d) infinite}
+#heroGL .lf svg{width:100%;height:100%;animation:sway 3s ease-in-out infinite}
+@keyframes lfall{from{transform:translate(0,0) rotate(0)}to{transform:translate(60px,110vh) rotate(540deg)}}
+#heroGL .hb{position:absolute;bottom:-40px;width:var(--z);height:var(--z);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,#fff3 24%,#bfe9ff22 62%,#ffd1ec99 84%,#a8dcf5bb);animation:hrise var(--t) linear var(--d) infinite}
+@keyframes hrise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(30px,-105vh);opacity:0}}
+@media(max-width:800px){#heroGL .fs{--s:.6!important}#heroGL .fs:nth-child(3),#heroGL .fs:nth-child(n+6){display:none}#heroGL .fs:nth-child(1){top:46%!important}#heroGL .fs:nth-child(4){top:50%!important}}
 .home{min-height:min(88vh,760px)}
 #prog{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--forest),#d9857c,#9b6bb5);z-index:30;pointer-events:none}
 .kick{display:inline-block;font-weight:700;color:var(--brown);margin-bottom:6px}
@@ -174,7 +192,7 @@ footer{padding:32px 5vw calc(90px + env(safe-area-inset-bottom));text-align:cent
 .rv.in{opacity:1;transform:none}
 /* why */
 #why .wgrid,#ingredients .igrid,#combos .cgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));perspective:1000px}
-.wcard,.icard,.ccard{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 14px 30px #2f4a381a;transition:transform .25s,box-shadow .25s;will-change:transform}
+.wcard,.icard,.ccard{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 14px 30px #2f4a381a;transition:transform .25s,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
 .wcard:hover,.icard:hover,.ccard:hover{box-shadow:0 22px 40px #2f4a382e}
 .wcard h3,.icard h3,.ccard h3{margin:12px 0 6px;font-size:1.25rem}
 .wico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--sage);transform:translateZ(30px)}
@@ -224,7 +242,10 @@ footer.big .base{max-width:1240px;margin:28px auto 0;padding-top:18px;border-top
 .pop{position:fixed;z-index:40;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,#fff 0 8%,#fff3 24%,#bfe9ff33 62%,#ffd1ecaa 84%,#a8dcf5cc);animation:popb .9s ease-out forwards}
 @keyframes popb{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
 .card{will-change:transform}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.wico svg,.icard .art svg,.drift{animation:none}.drift{display:none}#prog{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.wico svg,.icard .art svg,.drift{animation:none}.drift{display:none}#prog{display:none}#heroGL .cb,#heroGL .lf,#heroGL .hb{animation:none}#heroGL .lf,#heroGL .hb{display:none}}
+#intro.i3d #reel{display:none!important}#intro.i3d #reelCap{display:none}
+.reelbox canvas.i3dc{position:absolute!important;inset:0;width:100%!important;height:100%!important;transition:opacity .6s}
+#i3dCap{font:700 clamp(1.3rem,5vw,2rem)/1.2 var(--fh);color:var(--forest);text-align:center;min-height:1.3em;margin:0;animation:open .4s ease}
 /* bath animation steps: always visible, current one marked */
 #steps{flex-wrap:wrap;overflow:visible}
 #steps [data-step=play]{background:var(--btn);color:var(--btnink);min-width:9.5em}
@@ -273,6 +294,8 @@ header .head2 button{display:inline-flex;align-items:center}header .head2 .ico{m
 #menuLinks .ico{width:36px;height:36px;padding:8px;margin:0;border-radius:12px;background:var(--card);color:var(--forest)}
 #tabbar a,#tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem}#tabbar .ico{margin:0;width:22px;height:22px}
 .badges span{display:inline-flex;align-items:center}.badges .ico{color:var(--blush)}
+[data-intro] .ico{width:1em;height:1em}
+/* 3D picker: photo chips that wrap, never cut off */
 .tools button{flex:none}
 #chips{flex-wrap:wrap;overflow:visible;gap:10px}
 #chips button{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;background:var(--card);color:var(--ink);border:2px solid var(--sage)}
@@ -287,18 +310,21 @@ header .head2 button{display:inline-flex;align-items:center}header .head2 .ico{m
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
+<div id="intro" role="dialog" aria-label="Intro"><div class="reelbox"><video id="introVid" muted playsinline preload="auto" hidden></video><canvas id="reel"></canvas><img src="" alt="Mahin’s Happy Tub" id="logoImg"></div><h2 id="reelCap"></h2><progress id="reelBar" max="1" value="0" aria-label="Intro progress"></progress><button type="button" id="skip">Skip intro</button></div>
 <div id="note"></div>
 <header>
   <a class="brand" href="#top">Mahin’s Happy Tub</a>
-  <nav><a href="#shop">Shop</a><a href="#making">How it’s made</a><a href="#journey">Our story</a><a href="#builder">Gift box</a><a href="#shipping">Shipping</a><a href="#track">Track order</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#shop">Shop</a><a href="#making">How it’s made</a><a href="#journey">Our story</a><a href="#viewer">3D view</a><a href="#builder">Gift box</a><a href="#shipping">Shipping</a><a href="#track">Track order</a><a href="#contact">Contact</a></nav>
   <div class="head2"><button type="button" id="menuBtn" class="alt" aria-label="Menu">☰<span class="lbl"> Menu</span></button><button type="button" id="themeBtn" class="alt" aria-label="Theme">🎨<span class="lbl"> Theme</span></button><button id="cartBtn">Cart (0)</button></div>
 </header>
 <main id="top">
-<div class="home"><video id="heroVid" muted loop playsinline autoplay preload="metadata" hidden aria-hidden="true"></video>
+<div class="home"><video id="heroVid" muted loop playsinline autoplay preload="metadata" hidden aria-hidden="true"></video><div id="heroGL" aria-hidden="true"></div>
  <div><span class="hello"><i></i>Handmade in small batches · Tirupattur</span><h1>Pure. Natural. Handcrafted with love.</h1><p id="tagline">Celebration of every texture, tone, and tale.</p>
-  <div class="acts"><a class="btn" href="#shop">Shop now</a><a class="btn alt" href="#builder">Build a gift box</a></div></div>
+  <div class="acts"><a class="btn" href="#shop">Shop now</a><a class="btn alt" href="#builder">Build a gift box</a><button type="button" class="alt" data-intro>▶ Watch intro</button></div></div>
+ <div><div id="spin" role="img" aria-label="3D soap bar, drag to turn"><div class="water"><b></b><b></b><b></b></div><div id="cube"></div></div>
+  <div id="dots"></div><div class="row" id="heroBuy"></div></div>
 </div>
-<div class="badges" role="list" aria-label="Why shop with us"><div class="run"><span role="listitem">🌿 Handmade in small batches</span><span role="listitem">🎁 Thoughtful gifting</span><span role="listitem">🫧 Gentle botanicals</span><span role="listitem">🚚 Courier across India</span><span role="listitem">💬 Order on WhatsApp</span></div><div class="run" aria-hidden="true"><span role="listitem">🌿 Handmade in small batches</span><span role="listitem">🎁 Thoughtful gifting</span><span role="listitem">🫧 Gentle botanicals</span><span role="listitem">🚚 Courier across India</span><span role="listitem">💬 Order on WhatsApp</span></div></div>
+<div class="badges" role="list" aria-label="Why shop with us"><div class="run"><span role="listitem">🌿 Handmade in small batches</span><span role="listitem">🎁 Thoughtful gifting</span><span role="listitem">🫧 Gentle botanicals</span><span role="listitem">🚚 Courier across India</span><span role="listitem">💬 Order on WhatsApp</span><span role="listitem">🔄 See every bar in 3D</span></div><div class="run" aria-hidden="true"><span role="listitem">🌿 Handmade in small batches</span><span role="listitem">🎁 Thoughtful gifting</span><span role="listitem">🫧 Gentle botanicals</span><span role="listitem">🚚 Courier across India</span><span role="listitem">💬 Order on WhatsApp</span><span role="listitem">🔄 See every bar in 3D</span></div></div>
 <section id="catsec"><h2>Shop by category</h2><div id="tiles"></div></section>
 <section id="shop">
  <h2>Shop the tub</h2>
@@ -315,7 +341,7 @@ header .head2 button{display:inline-flex;align-items:center}header .head2 .ico{m
 <article class="wcard rv" style="--d:0"><div class="wico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c4-6 10-9 16-9s12 3 16 9" fill="none" stroke="#2f4a38" stroke-width="3" stroke-linecap="round"/><rect x="12" y="10" width="24" height="16" rx="5" fill="#e8a9a2"/><path d="M14 16h20" stroke="#fff" stroke-width="2"/></svg></div><h3>Handmade in small batches</h3><p>Every batch is poured, cut and wrapped by hand in Tirupattur, Tamil Nadu.</p></article>
 <article class="wcard rv" style="--d:1"><div class="wico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42C10 32 10 14 24 6c14 8 14 26 0 36Z" fill="#6fa86a"/><path d="M24 40V12" stroke="#2f4a38" stroke-width="2"/></svg></div><h3>Botanicals you can name</h3><p>Oat milk, tulsi, amla, aloe vera and more, listed on every product.</p></article>
 <article class="wcard rv" style="--d:2"><div class="wico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="20" width="32" height="22" rx="3" fill="#c99a78"/><rect x="6" y="14" width="36" height="8" rx="2" fill="#2f4a38"/><path d="M24 14v28" stroke="#f4cdc7" stroke-width="4"/><path d="M24 14c-6-8-12-4-8 0m8 0c6-8 12-4 8 0" fill="none" stroke="#d9857c" stroke-width="3"/></svg></div><h3>Made for gifting</h3><p>Build your own box of up to six treats, wrapped and ready to give.</p></article>
-<article class="wcard rv" style="--d:3"><div class="wico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#a9a0c8"/><path d="M24 24l16-9M24 24v18M24 24L8 15" stroke="#fff" stroke-width="2"/></svg></div><h3>Made for a little celebration</h3><p>Thoughtful gift sets and handcrafted bars for everyday care.</p></article>
+<article class="wcard rv" style="--d:3"><div class="wico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#a9a0c8"/><path d="M24 24l16-9M24 24v18M24 24L8 15" stroke="#fff" stroke-width="2"/></svg></div><h3>See it in 3D first</h3><p>Turn every bar around, unpack the box and watch how soap is made.</p></article>
 <article class="wcard rv" style="--d:4"><div class="wico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a17 17 0 0 0-14.6 25.7L7 41l9.6-2.4A17 17 0 1 0 24 6Z" fill="#1f7a4d"/><path d="M17 17c0 8 6 14 14 14l2-4-4-2-2 2c-3-1-5-3-6-6l2-2-2-4z" fill="#fff"/></svg></div><h3>Easy WhatsApp ordering</h3><p>Order in a few taps, pay by UPI and get every update on WhatsApp.</p></article>
 <article class="wcard rv" style="--d:5"><div class="wico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="14" width="26" height="18" rx="3" fill="#cbb27c"/><path d="M30 20h7l6 6v6H30z" fill="#2f4a38"/><circle cx="13" cy="35" r="4" fill="#38291f"/><circle cx="36" cy="35" r="4" fill="#38291f"/></svg></div><h3>Delivered across India</h3><p>Couriered from Tirupattur across India, and overseas on request.</p></article>
 </div></section>
@@ -324,6 +350,24 @@ header .head2 button{display:inline-flex;align-items:center}header .head2 .ico{m
 <div class="player" hidden><button type="button" id="pause">Pause</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Film position"><button type="button" id="replay" class="alt">Replay intro</button></div>
 <div class="tools" id="chapters" hidden></div>
 <p><small>An illustration of the cold process method. Lye is caustic: this is not a recipe, so do not try it without proper training and safety gear.</small></p></div></section>
+<div id="journey"><div id="pin"><div id="flood"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path fill="currentColor" d="M0 20Q150 0 300 20T600 20T900 20T1200 20V41H0Z"/></svg></div><div id="stage" aria-hidden="true"></div>
+<div class="panel on"><h2>Happy bath time</h2><p>Scroll to explore.</p><a class="btn" href="#unpack">Watch bath time</a></div>
+<div class="panel"><h2>Aurora Glow</h2><p>Confetti soap with oat milk and olive oil.</p><h3 data-price="Aurora Glow Bar"></h3><br><a class="btn" href="#shop">Shop now</a></div>
+<div class="panel"><h2>Forest Radiance</h2><p>A deep green herbal bar with licorice, tulsi, amla and aloe vera.</p><h3 data-price="Forest Radiance Bar"></h3><br><a class="btn" href="#shop">Shop now</a></div>
+<div class="panel"><h2>Espresso Glow</h2><p>Coffee-brown swirls through warm cream.</p><h3 data-price="Espresso Glow Bar"></h3><br><a class="btn" href="#shop">Shop now</a></div>
+<div class="panel"><h2>Green Alchemy</h2><p>Charcoal-dark and golden swirls.</p><h3 data-price="Green Alchemy Bar"></h3><br><a class="btn" href="#shop">Shop now</a></div>
+<div class="panel"><h2>Ivory &amp; Ash</h2><p>Smoky grey poured over soft ivory.</p><h3 data-price="Ivory & Ash Glow Bar"></h3><br><a class="btn" href="#shop">Shop now</a></div>
+<div class="panel"><h2>Bare Whimsy</h2><p>A vanilla peppermint lip balm with cocoa and shea butter.</p><h3 data-price="Bare Whimsy Lip Balm"></h3><br><a class="btn" href="#shop">Shop now</a></div>
+<div class="panel"><h2>Boxed with a smile</h2><p>Meet the little crowned bather on our Happy Tub box.</p><a class="btn" href="#shop">Shop now</a></div>
+<div class="panel"><h2>Made with love</h2><p>One small batch at a time, starting with a warm pour.</p></div>
+<div class="panel"><h2>Cut into bars</h2><p>Once set, the block is sliced bar by bar.</p></div>
+<div class="panel"><h2>Wrapped to gift</h2><p>A simple band, and it is ready for someone you like.</p><a class="btn" href="#builder">Build a gift box</a></div>
+</div></div>
+<section id="unpack"><h2>Unpack, lather, splash</h2><p>It plays on its own as you scroll here. Drag to turn and pinch to zoom.</p>
+<div class="tools" id="steps" hidden><button data-step="play">▶ Play</button><button data-step="0">Packed</button><button data-step="1">Unpack</button><button data-step="2">Lather</button><button data-step="3">Happy bath</button><button data-step="4">Wash with cloth</button></div>
+<select id="soapPick" aria-label="Choose a soap"><option value="aurora">Aurora Glow</option><option value="forest">Forest Radiance</option><option value="espresso">Espresso Glow</option><option value="alchemy">Green Alchemy</option><option value="ivory">Ivory &amp; Ash</option><option value="harmony">Skin Harmony</option><option value="detox">Urban Detox</option><option value="herbal">Luxe Herbal Fusion</option></select>
+<div id="unpackView"></div><div id="stepInfo" aria-live="polite"><span id="stepNow"></span><span id="stepDots"><i></i><i></i><i></i><i></i><i></i></span></div><p>Washing with soap and clean water helps remove dirt and germs. Our bars are bath soaps, not medicine, so ask a doctor about rashes or baby skin concerns.</p></section>
+<section id="viewer"><h2>See it in 3D</h2><p>Drag to turn it around.</p><div class="tools" id="chips"></div><div id="view3d"></div></section>
   <section id="builder"><h2>Build your gift box</h2><div class="cols"><div id="boxView"></div>
 <div><p id="boxInfo"></p><div id="picks"></div><div class="row"><button id="boxAdd">Add box to cart</button><button id="boxClear" class="alt">Empty box</button></div></div></div></section>
 <section id="combos"><span class="kick">Gift packs and combos</span><h2 class="rv">Ready-made gift sets</h2>
@@ -368,24 +412,24 @@ header .head2 button{display:inline-flex;align-items:center}header .head2 .ico{m
 </main>
 <footer class="big"><div class="fgrid">
 <div><span class="brand">Mahin’s Happy Tub</span><p style="margin-top:10px">Handmade soaps, lip balms and self-care gifts, made in small batches.</p><p class="mahins" style="margin-top:14px">A MAHINS brand</p></div>
-<div><h3>Shop</h3><a href="#shop">All products</a><a href="#combos">Gift sets</a><a href="#builder">Build a gift box</a></div>
+<div><h3>Shop</h3><a href="#shop">All products</a><a href="#combos">Gift sets</a><a href="#builder">Build a gift box</a><a href="#viewer">See it in 3D</a></div>
 <div><h3>Help</h3><a href="#track">Track your order</a><a href="#shipping">Shipping</a><a href="#faq">FAQ</a><a href="#bill">Seller billing</a></div>
 <div><h3>Say hello</h3><a href="https://wa.me/919655085533" target="_blank" rel="noopener">WhatsApp +91 96550 85533</a><a href="https://www.instagram.com/houseofmahins" target="_blank" rel="noopener">Instagram @houseofmahins</a><p style="margin-top:6px">Tirupattur, Tamil Nadu, India</p></div>
 </div><div class="base"><span>© 2026 Mahin’s Happy Tub · MAHINS</span><span>Made with love, one batch at a time</span></div></footer>
 <button id="wa">WhatsApp us</button>
 <div id="toast" role="status"></div>
 <dialog id="menu"><button class="x">Close</button><h2>Menu</h2><div id="menuLinks">
-<a href="#top">🏠 Home</a><a href="#shop">🧼 Shop</a><a href="#builder">🎁 Build a gift box</a><a href="#combos">🎀 Gift sets</a><a href="#ingredients">🌿 Ingredients</a><a href="#faq">❓ Questions</a><a href="#making">🧪 How it is made</a><a href="#track">📦 Track and my orders</a><a href="#shipping">🚚 Shipping</a><a href="#reviews">⭐ Reviews</a><a href="#contact">📞 Contact</a>
+<a href="#top">🏠 Home</a><button type="button" data-intro>▶ Watch intro</button><a href="#shop">🧼 Shop</a><a href="#builder">🎁 Build a gift box</a><a href="#combos">🎀 Gift sets</a><a href="#ingredients">🌿 Ingredients</a><a href="#faq">❓ Questions</a><a href="#viewer">🔄 See products in 3D</a><a href="#making">🧪 How it is made</a><a href="#track">📦 Track and my orders</a><a href="#shipping">🚚 Shipping</a><a href="#reviews">⭐ Reviews</a><a href="#contact">📞 Contact</a>
 <button type="button" id="mTheme">🎨 Theme and text size</button><button type="button" id="mChat">💬 Chat on WhatsApp</button><button type="button" id="mSeller" class="alt">🛠 Seller tools</button></div></dialog>
 <dialog id="seller"><button class="x">Close</button><h2>Seller tools</h2>
 <div class="tools" id="sTabs"><button type="button" data-st="add" aria-pressed="true">New product</button><button type="button" data-st="status" aria-pressed="false">Order update</button><button type="button" data-st="bill" aria-pressed="false">Invoice</button></div>
-<div id="sAdd">
+<div id="sAdd"><div id="prev3d"></div>
 <form id="prodForm"><input name="name" required placeholder="Product name" aria-label="Product name">
 <div class="two"><input name="category" list="catList" placeholder="Category" aria-label="Category"><datalist id="catList"></datalist><input name="price" type="number" min="0" placeholder="Price ₹" aria-label="Price"></div>
 <div class="two"><input name="size" placeholder="Size, e.g. 100 g" aria-label="Size"><select name="stock" aria-label="In stock"><option value="yes">In stock</option><option value="no">Out of stock</option></select></div>
-<div class="two"><select name="shape" aria-label="Product shape"><option value="bar">Soap bar</option><option value="round">Round puck</option><option value="heart">Heart</option><option value="oval">Oval</option><option value="jar">Candle jar</option><option value="tube">Lip balm tube</option></select><input name="color" type="color" value="#d99aa8" aria-label="Main colour"></div>
+<div class="two"><select name="shape" aria-label="3D shape"><option value="bar">Soap bar</option><option value="round">Round puck</option><option value="heart">Heart</option><option value="oval">Oval</option><option value="jar">Candle jar</option><option value="tube">Lip balm tube</option></select><input name="color" type="color" value="#d99aa8" aria-label="Main colour"></div>
 <input name="tag" placeholder="Badge, e.g. New or Bestseller" aria-label="Badge">
-<label>Product photo<input name="photo" type="file" accept="image/*"></label>
+<label>Photo (also used on the 3D bar front)<input name="photo" type="file" accept="image/*"></label>
 <textarea name="description" rows="2" placeholder="Description" aria-label="Description"></textarea><textarea name="ingredients" rows="2" placeholder="Ingredients" aria-label="Ingredients"></textarea><textarea name="directions" rows="2" placeholder="How to use" aria-label="Directions"></textarea><textarea name="warning" rows="2" placeholder="Warning" aria-label="Warning"></textarea></form>
 <div class="acts"><button type="button" id="tryShop">Try it in my shop</button><button type="button" id="copyRow" class="alt">Copy row for Google Sheet</button></div>
 <p><small>“Try it” shows the product on this device only. To publish it for everyone, paste the copied row into the <b>Products</b> tab. Its header row needs: name, category, price, size, stock, image, description, ingredients, directions, warning, shape, color, tag, visible.</small></p></div>
@@ -457,7 +501,7 @@ spin:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5"/>'};
 const svg=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 const E={"🏠":"home","🧼":"soap","🎁":"gift","🎀":"gift","🌿":"leaf","❓":"help","🔄":"spin","🧪":"flask","📦":"box","🚚":"truck","⭐":"star","📞":"phone","🎨":"palette","💬":"chat","🛠":"tools","🛒":"cart","☰":"menu","🫧":"bubbles","▶":"play"};
 const deco=el=>{const n=[...el.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(!n)return;const t=n.textContent.trimStart(),k=Object.keys(E).find(e=>t.startsWith(e));if(!k)return;n.textContent=t.slice(k.length).replace(/^\uFE0F?\s*/,"");el.insertAdjacentHTML("afterbegin",svg(E[k]))};
-return{svg,deco,all(){document.querySelectorAll("#menuLinks a,#menuLinks button,#tabbar a,#tabbar button,.badges span,header .head2 button").forEach(deco)}}})();
+return{svg,deco,all(){document.querySelectorAll("#menuLinks a,#menuLinks button,#tabbar a,#tabbar button,.badges span,header .head2 button,[data-intro]").forEach(deco)}}})();
 </script>
 <script>try{sessionStorage.removeItem("mhtIntro")}catch(e){}</script>
 <script>
@@ -484,7 +528,7 @@ const sample=[
  ["Luxe Herbal Fusion Soap",0,"pHerbal","Handmade in small batches."]
 ].map(([name,price,k,description,ingredients,category="Handmade soap"])=>({name,price,image:PH[k],description,ingredients,category}));
 const KNOWN=/aurora|forest|espresso|alchemy|ivory|whimsy|lip|detox|herbal|harmony/i,heroImg=p=>KNOWN.test(p.name)?PH[texKey(p.name)]:img(p.image);
-let products=sample,cat="All",cart={},box=[],fillBox=()=>{},coupon=null,COUPONS=[];
+let products=sample,cat="All",show3d=()=>{},cart={},box=[],fillBox=()=>{},refreshChips=()=>{},coupon=null,COUPONS=[];
 try{cart=JSON.parse(localStorage.getItem("mht"))||{}}catch(e){}
 
 const T=$("#toast");
@@ -515,7 +559,7 @@ function render(){
   $("#grid").innerHTML=list.map(({p,i})=>`<article class="card">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}<button class="pic" data-view="${i}" aria-label="View ${esc(p.name)}">${pic(p)}</button><h3>${esc(p.name)}</h3><small>${esc(p.size)}</small>
    <div class="row"><b>${rs(p)}</b>${buy(p)}</div></article>`).join("")||"<p>No products match. Try another word or category.</p>";
   $("#tiles").innerHTML=cats.slice(1).map(c=>{const p=products.find(x=>x.category===c&&img(x.image));return `<button data-tile="${esc(c)}">${p?`<img src="${esc(img(p.image))}" alt="">`:""}${esc(c)}</button>`}).join("")+`<button data-tile="gift"><img src="${PH.batch}" alt="">Gift box</button>`;
-  drawPicks();drawHero();
+  drawPicks();drawHero();refreshChips();
   document.querySelectorAll("[data-price]").forEach(e=>{const p=find(e.dataset.price);e.textContent=p?rs(p):""});
 }
 function drawPicks(){
@@ -529,9 +573,29 @@ function drawHero(){
   const soaps=products.filter(p=>KNOWN.test(p.name)?texKey(p.name)!=="balm":img(p.image)&&!/lip|balm|candle/i.test(p.category+" "+p.name)&&!/tube|jar/.test(String(p.shape)));
   const p=find(hero)||soaps[0];if(!p){$("#heroBuy").innerHTML=$("#dots").innerHTML="";return}
   hero=p.name;
-  $("#dots")&&($("#dots").innerHTML="");
-  $("#heroBuy")&&($("#heroBuy").innerHTML="");
+  $("#dots").innerHTML=soaps.map(x=>`<button data-hero="${esc(x.name)}" aria-label="${esc(x.name)}" aria-pressed="${x.name===hero}" style="background-image:url('${heroImg(x)}')"></button>`).join("");
+  $("#heroBuy").innerHTML=`<b>${esc(p.name)} · ${rs(p)}</b>${buy(p)}`;
+  face3d(heroImg(p));
 }
+// a real-photo soap bar built from CSS 3D faces
+let faceKey="";
+function face3d(k){
+  const host=$("#spin");const s=+getComputedStyle(host).getPropertyValue("--s")||1;
+  if(faceKey===k+s)return;faceKey=k+s;
+  const w=230*s,h=224*s,d=96*s;
+  $("#cube").innerHTML=[[w,h,`translateZ(${d/2}px)`,1],[w,h,`rotateY(180deg) translateZ(${d/2}px)`,.85],[d,h,`rotateY(90deg) translateZ(${w/2}px)`,.78],[d,h,`rotateY(-90deg) translateZ(${w/2}px)`,.7],[w,d,`rotateX(90deg) translateZ(${h/2}px)`,1.12],[w,d,`rotateX(-90deg) translateZ(${h/2}px)`,.55]]
+   .map(([a,b,t,l])=>`<i style="width:${a}px;height:${b}px;left:${-a/2}px;top:${-b/2}px;transform:${t};filter:brightness(${l});background-image:url('${k}')"></i>`).join("");
+}
+(function turn(){
+  const host=$("#spin"),c=$("#cube"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let ry=-28,rx=-14,last=null,seen=true;
+  new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(host);
+  host.onpointerdown=e=>{last=[e.clientX,e.clientY];host.setPointerCapture(e.pointerId)};
+  host.onpointermove=e=>{if(!last)return;ry+=(e.clientX-last[0])*.6;rx=Math.max(-50,Math.min(30,rx-(e.clientY-last[1])*.3));last=[e.clientX,e.clientY]};
+  host.onpointerup=host.onpointercancel=()=>last=null;
+  (function loop(t){if(seen){if(!last&&!still)ry+=.25;c.style.transform=`translateY(${still?0:Math.sin((t||0)/900)*9}px) rotateX(${rx}deg) rotateY(${ry}deg)`}requestAnimationFrame(loop)})();
+  for(let i=0;i<14;i++){const b=document.createElement("span"),z=8+i*13%28;b.className="bub";b.style.cssText=`width:${z}px;height:${z}px;left:${i*37%96}%;animation-delay:${-i*.55}s`;host.append(b)}
+})();
 
 // ===== cart and checkout =====
 let step=0;
@@ -568,13 +632,14 @@ document.addEventListener("click",e=>{
   if(d.shot!==undefined)$("#info .pic img").src=b.style.backgroundImage.slice(5,-2);
   if(d.add){change(d.add,1);toast("Added to cart")}
   if(d.q)change(d.n,+d.q);
+  if(d.d3){$("#info").close();show3d(d.d3);$("#viewer").scrollIntoView()}
   if(d.box){if(box.length<6){box.push(products[d.box].name);drawPicks()}else toast("The box holds 6 items")}
   if(b.id==="boxClear"){box=[];drawPicks()}
   if(b.id==="boxAdd"){box.forEach(n=>change(n,1));box=[];drawPicks();toast("Box added to cart")}
   if(d.view){const p=products[d.view],main=img(p.image),shots=[main,PH[texKey(p.name+" "+p.category)]].filter(Boolean);$("#info").dataset.name=p.name;
     $("#info").innerHTML=`<button class="x">Close</button><h2>${esc(p.name)}</h2><div class="pic">${pic(p)}</div>${main&&shots.length>1?`<div class="thumbs">${shots.map(u=>`<button data-shot aria-label="Show photo" style="background-image:url('${esc(u)}')"></button>`).join("")}</div>`:""}<p>${esc(p.description)}</p>
     ${["size","ingredients","directions","warning"].map(k=>p[k]?`<p><b>${k[0].toUpperCase()+k.slice(1)}:</b> ${esc(p[k])}</p>`:"").join("")}
-    <button type="button" class="alt" data-ask-p="${esc(p.name)}">Ask on WhatsApp</button><div class="row"><h3>${rs(p)}</h3><span id="infoBuy">${buy(p)}</span></div>`;$("#info").showModal()}
+    ${$("#view3d")?`<button class="alt" data-d3="${esc(p.name)}">View in 3D</button>`:""} <button type="button" class="alt" data-ask-p="${esc(p.name)}">Ask on WhatsApp</button><div class="row"><h3>${rs(p)}</h3><span id="infoBuy">${buy(p)}</span></div>`;$("#info").showModal()}
   if(b.classList.contains("x"))b.closest("dialog").close();
 });
 $("#search").oninput=$("#sort").onchange=render;
@@ -689,15 +754,206 @@ function route(){if(!location.hash.startsWith("#bill"))return;let d={};
   if(!d.items)d.items=Object.entries(cart).map(([n,q])=>[n,q,+products.find(p=>p.name===n)?.price||0]);openBill(d,true)}
 addEventListener("hashchange",route);setTimeout(route,1500);
 
+// ===== 3D =====
+$("#logoImg").src=PH.logo;
+const lin=c=>new THREE.Color(c).convertSRGBToLinear(),srgb=t=>(t.encoding=THREE.sRGBEncoding,t);
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:lin(c),roughness:.45,envMapIntensity:.7},o));
+const mesh=(g,m,x=0,y=0,z=0)=>{const a=new THREE.Mesh(g,m);a.position.set(x,y,z);return a};
+const group=(...a)=>{const g=new THREE.Group();if(a.length)g.add(...a);return g};
+const ball=(r,m,x,y,z,sc)=>{const a=mesh(new THREE.SphereGeometry(r,22,16),m,x,y,z);if(sc)a.scale.set(...sc);return a};
+const cube=(w,h,d)=>new THREE.BoxGeometry(w,h,d),cyl=(r,h)=>new THREE.CylinderGeometry(r,r,h,36);
+const clamp=v=>Math.max(0,Math.min(1,v)),tiny=v=>Math.max(.001,v);
+const TX={},TOP={harmony:0xb84a9e,detox:0xb9965c,herbal:0x35572f,aurora:0xefd9c4,forest:0x1f4a38,espresso:0xd9a860,alchemy:0x3a3a34,ivory:0x3c3c38};
+const tex=k=>TX[k]||(TX[k]=srgb(new THREE.TextureLoader().load(PH[k])));
+let GR;const grain=()=>GR||(GR=(()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.fillStyle="#808080";x.fillRect(0,0,256,256);for(let i=0;i<5000;i++){const v=Math.random()*255|0;x.fillStyle=`rgba(${v},${v},${v},.35)`;x.beginPath();x.arc(Math.random()*256,Math.random()*256,Math.random()*2.2,0,7);x.fill()}return new THREE.CanvasTexture(c)})());
+const face=k=>new THREE.MeshPhysicalMaterial({color:0xffffff,map:tex(k),bumpMap:grain(),bumpScale:.012,roughness:.48,clearcoat:.45,clearcoatRoughness:.3,envMapIntensity:.6});
+const mats=k=>{const f=face(k),t=M(TOP[k]);return[f,f,t,t,f,f]};
+// hand-cut soap: rounded edges and a rippled top
+function slab(w,h,d){const p=new THREE.BoxGeometry(w,h,d,28,28,8),a=p.attributes.position,v=new THREE.Vector3(),i=new THREE.Vector3(),R=.14,c=(n,l)=>Math.max(-l,Math.min(l,n));
+  for(let n=0;n<a.count;n++){v.fromBufferAttribute(a,n);i.set(c(v.x,w/2-R),c(v.y,h/2-R),c(v.z,d/2-R));v.sub(i);if(v.lengthSq())v.setLength(R);v.add(i);
+    if(v.y>h/2-R)v.y+=(Math.sin(v.x*4.3)+Math.sin(v.x*9+v.z*7))*.045;a.setXYZ(n,v.x,v.y,v.z)}
+  p.computeVertexNormals();return p}
+const bar=k=>mesh(slab(2,1.95,.85),mats(k));
+const pack=()=>{const g=M(0xdfe8bd),f=face("box");return mesh(cube(2.3,2.3,.8),[g,g,face("lid"),g,f,f])};
+function balm(){const white=M(0xf4f0e6),lab=new THREE.CylinderGeometry(.425,.425,1.9,30,1,true,-.75,1.5);
+  return group(mesh(cyl(.42,2),M(0x5b3a63)),mesh(lab,face("label")),mesh(cyl(.4,.45),white,0,1.2),mesh(cyl(.33,.3),M(0xf3d98a),0,1.55),mesh(cyl(.43,.2),white,0,-1.05),mesh(cyl(.4,.7),white,.95,-.75))}
+function withPhoto(mat,url){if(url){const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{const t=srgb(new THREE.Texture(im));t.needsUpdate=true;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true};im.src=url}return mat}
+// any new product: pick a shape and colour, add a photo to dress the front
+function custom(p){
+  const col=/^#[0-9a-f]{6}$/i.test(p.color||"")?p.color:"#d99aa8",shape=String(p.shape||"bar").toLowerCase(),url=img(p.image);
+  const m=new THREE.MeshPhysicalMaterial({color:lin(col),bumpMap:grain(),bumpScale:.01,roughness:.45,clearcoat:.4,clearcoatRoughness:.35,envMapIntensity:.65});
+  let g;
+  if(shape==="round"){m.side=THREE.DoubleSide;const a=mesh(new THREE.LatheGeometry([[0,-.45],[1,-.45],[1.12,-.33],[1.12,.33],[1,.45],[0,.45]].map(v=>new THREE.Vector2(...v)),64),m);a.rotation.x=Math.PI/2;g=group(a)}
+  else if(shape==="oval"){const a=mesh(new THREE.SphereGeometry(1,48,32),m);a.scale.set(1.25,.95,.7);g=group(a)}
+  else if(shape==="heart"){const h=new THREE.Shape();h.moveTo(0,-1);h.bezierCurveTo(-.2,-.75,-1.3,-.2,-1.3,.45);h.bezierCurveTo(-1.3,1.1,-.45,1.3,0,.7);h.bezierCurveTo(.45,1.3,1.3,1.1,1.3,.45);h.bezierCurveTo(1.3,-.2,.2,-.75,0,-1);
+    const geo=new THREE.ExtrudeGeometry(h,{depth:.5,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:6,curveSegments:32});geo.center();g=group(mesh(geo,m))}
+  else if(shape==="jar"){
+    const glass=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.28,roughness:.05,clearcoat:1,side:THREE.DoubleSide,envMapIntensity:1.2}),flame=ball(.13,new THREE.MeshBasicMaterial({color:0xffd36b}),0,1.08,0,[.8,1.5,.8]);
+    g=group(mesh(cyl(.98,1.8),glass),mesh(cyl(.9,1.5),m,0,-.12),mesh(cyl(.03,.35),M(0x333333),0,.8),flame);
+    if(url)g.add(mesh(new THREE.CylinderGeometry(.995,.995,.9,32,1,true,-.8,1.6),withPhoto(new THREE.MeshStandardMaterial({color:0xf2ece0,side:THREE.DoubleSide}),url),0,-.1));
+    g.tick=t=>flame.scale.set(.8,1.4+Math.sin(t*9)*.15+Math.sin(t*13)*.1,.8)}
+  else if(shape==="tube"){const w=M(0xf4f0e6);g=group(mesh(cyl(.42,2.1),m),mesh(cyl(.4,.45),w,0,1.28),mesh(cyl(.33,.35),M(0xf3d98a),0,1.65),mesh(cyl(.43,.2),w,0,-1.1))}
+  else{const fm=withPhoto(m.clone(),url);g=group(mesh(slab(2,1.95,.85),[m,m,m,m,fm,fm]))}
+  return g}
+const model=(name,cat="")=>{const p=products.find(x=>x.name===name);if(p&&(p.shape||!KNOWN.test(name)))return custom(p);const k=texKey(name+" "+cat);return k==="balm"?balm():bar(k)};
+function canvasTex(draw){const c=document.createElement("canvas");c.width=c.height=128;draw(c.getContext("2d"));return srgb(new THREE.CanvasTexture(c))}
+const radial=(x,stops)=>{const g=x.createRadialGradient(64,64,0,64,64,62);stops.forEach(s=>g.addColorStop(...s));x.fillStyle=g;x.beginPath();x.arc(64,64,62,0,7);x.fill()};
+const shadow=(r,y)=>{const m=mesh(new THREE.PlaneGeometry(r*2,r*2),new THREE.MeshBasicMaterial({map:canvasTex(x=>radial(x,[[0,"#0006"],[1,"#0000"]])),transparent:true,depthWrite:false}),0,y);m.rotation.x=-Math.PI/2;return m};
+function bubbles(n){const map=canvasTex(x=>{radial(x,[[0,"#fff0"],[.7,"#dff6ff22"],[.84,"#ffd1ec77"],[.93,"#a8dcf5dd"],[1,"#fff0"]]);x.fillStyle="#fff";x.beginPath();x.ellipse(42,40,14,8,-.7,0,7);x.fill()}),m=new THREE.SpriteMaterial({map,transparent:true,depthWrite:false});
+  return group(...Array.from({length:n},()=>{const b=new THREE.Sprite(m);b.position.set(Math.random()*14-7,Math.random()*12-6,Math.random()*5-2);b.scale.setScalar(.12+Math.random()*.45);return b}))}
+// cartoon child splashing in a tub, like the box mascot
+function bath(){
+  const skin=M(0xf1bd9a,{roughness:.7}),dark=M(0x3a2418,{roughness:.2}),hair=M(0x6b3f22),gold=M(0xe8b73a,{metalness:.55,roughness:.3}),white=M(0xffffff,{roughness:.25}),pink=M(0xee8f88),yellow=M(0xffd234);
+  const tub=mesh(new THREE.LatheGeometry([[0,-1],[1.3,-1],[1.75,-.6],[2,.3],[2.14,.45],[2,.55],[1.88,.4]].map(a=>new THREE.Vector2(...a)),48),M(0x8fc3d4,{side:THREE.DoubleSide,roughness:.2}));tub.scale.z=.72;
+  const water=mesh(new THREE.RingGeometry(.001,1.9,64,18),new THREE.MeshPhysicalMaterial({color:lin(0xbfe6ee),transparent:true,opacity:.78,roughness:.05,clearcoat:1,envMapIntensity:1.2}),0,.25),wp=water.geometry.attributes.position;water.rotation.x=-Math.PI/2;water.scale.y=.72;
+  const head=group(ball(.68,skin,0,0,0),ball(.14,skin,-.68,0,0),ball(.14,skin,.68,0,0),ball(.075,skin,0,-.08,.68));
+  const open=group(),shut=group(),laugh=mesh(new THREE.CircleGeometry(.18,24,Math.PI,Math.PI),M(0x8c2f36),0,-.22,.675);head.add(open,shut,laugh);
+  [-1,1].forEach(d=>{open.add(ball(.1,dark,d*.24,.08,.61),ball(.03,white,d*.24+.03,.12,.705));shut.add(mesh(new THREE.TorusGeometry(.1,.025,8,20,Math.PI),dark,d*.24,.07,.66));head.add(ball(.13,pink,d*.4,-.17,.52,[1,.6,.4]))});
+  const cap=group(...Array.from({length:34},(_,i)=>{const a=i*2.4,n=.25+i%5*.07;return ball(.09+i%4*.035,white,Math.cos(a)*n*1.5,.58+i%3*.07,Math.sin(a)*n)}));head.add(cap);
+  const smile=mesh(new THREE.TorusGeometry(.16,.03,8,24,Math.PI),M(0x9c3b3b),0,-.24,.63);smile.rotation.z=Math.PI;head.add(smile);
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2;head.add(ball(.2,hair,Math.cos(a)*.45,.48+Math.sin(i*5)*.05,Math.sin(a)*.42-.1))}
+  head.add(ball(.13,hair,.05,.62,.42,[1.3,.8,1]),mesh(new THREE.CylinderGeometry(.34,.3,.2,24,1,true),gold,0,.8));gold.side=THREE.DoubleSide;
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2,x=Math.sin(a)*.33,z=Math.cos(a)*.33;head.add(mesh(new THREE.ConeGeometry(.09,.25,8),gold,x,1,z),ball(.045,pink,x,1.14,z))}
+  head.position.set(0,1.2,0);
+  const arms=[-1,1].map(d=>{const a=group(ball(.2,skin,d*.3,0,0,[2,.85,.85]),ball(.2,skin,d*.68,.05,0));a.position.set(d*.45,.5,.25);return a});
+  const duck=group(ball(.32,yellow,0,0,0,[1.25,.8,1]),ball(.2,yellow,.22,.32,0),ball(.04,dark,.32,.38,.15),mesh(new THREE.ConeGeometry(.09,.22,10),M(0xf08a24),.47,.3));duck.children[3].rotation.z=-Math.PI/2;
+  const foam=group(...Array.from({length:90},(_,i)=>{const a=i*2.4,r=i<60?1.75:.7+Math.random()*.6,x=Math.cos(a)*r,z=Math.sin(a)*r*.72;return ball(.1+Math.random()*.17,white,x,.3+Math.random()*(z>.5?.12:.22),i<60?z:Math.abs(z))}));
+  const drops=Array.from({length:24},()=>ball(.055,M(0xaee2f5,{transparent:true,opacity:.85}),0,0,0));
+  const g=group(tub,water,ball(.55,skin,0,.2,0,[1,1.15,.8]),head,...arms,duck,foam,...drops,shadow(2.6,-1.05));
+  [-1.5,1.5].forEach(x=>[-.8,.8].forEach(z=>g.add(ball(.2,gold,x,-1,z))));
+  const tg=new THREE.PlaneGeometry(.7,.55,10,8),pa=tg.attributes.position;for(let i=0;i<pa.count;i++)pa.setZ(i,Math.sin(pa.getX(i)*14)*.05+Math.cos(pa.getY(i)*11)*.04);tg.computeVertexNormals();
+  const cloth=group(mesh(tg,M(0xfff3c4,{side:THREE.DoubleSide,roughness:1})),ball(.19,skin,.25,.05,.1));g.add(cloth);
+  g.mood=0;g.lather=.35;g.wash=0;
+  g.tick=t=>{const k=Math.sin(t*5),happy=g.mood>.5,blink=!happy&&t%3.2<.13;
+    for(let i=0;i<wp.count;i++){const x=wp.getX(i),y=wp.getY(i),d=Math.hypot(x,y);wp.setZ(i,(Math.sin(d*9-t*4)*.035+Math.sin(x*4+t*2)*Math.cos(y*5-t*1.6)*.025)*(1-d/2.1))}wp.needsUpdate=true;water.geometry.computeVertexNormals();
+    open.visible=!happy&&!blink;shut.visible=happy||blink;laugh.visible=happy;smile.visible=!happy;cap.scale.setScalar(tiny(g.lather));head.position.y=1.2+(happy?Math.abs(Math.sin(t*6))*.09:0);head.rotation.z=Math.sin(t*2)*.12;head.rotation.y=Math.sin(t*1.3)*.25;
+    arms.forEach((a,i)=>{const d=i?1:-1;a.rotation.z=d*(.35+g.mood*.25+Math.sin(t*5+i*2)*(.45+g.mood*.2))});
+    duck.position.set(1.15,.48+Math.sin(t*2.5)*.07,.75);duck.rotation.z=k*.08;
+    drops.forEach((o,i)=>{const f=(t*1.1+i/24)%1,d=i%2?1:-1;o.position.set(d*(1+f*(.3+i%5*.2)),.35+Math.sin(f*Math.PI)*(.7+i%4*.3),.3+(i%3-1)*.3);o.scale.setScalar(tiny(1-f*.7))});
+    foam.position.y=Math.sin(t*3)*.02;
+    cloth.visible=g.wash>.05;cloth.scale.setScalar(tiny(g.wash));cloth.position.set(.15+Math.sin(t*3)*.55,.75+Math.cos(t*6)*.2,.85);cloth.rotation.z=Math.sin(t*3)*.4};
+  g.tick(0);return g}
+function mk(){
+  let r;try{r=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return null}
+  r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+  const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(40,1,.1,100);c.position.set(0,2.4,13);c.lookAt(0,0,0);
+  const sun=new THREE.DirectionalLight(0xffffff,.45);sun.position.set(4,6,8);const rim=new THREE.DirectionalLight(0xffd9ec,.35);rim.position.set(-6,3,-4);
+  s.add(new THREE.HemisphereLight(0xfff6e8,0x6d7f70,.5),sun,rim);
+  const cv=document.createElement("canvas");cv.width=256;cv.height=128;const x=cv.getContext("2d"),gr=x.createLinearGradient(0,0,0,128);
+  [[0,"#fff"],[.5,"#f1e6d6"],[1,"#5f6b58"]].forEach(a=>gr.addColorStop(...a));x.fillStyle=gr;x.fillRect(0,0,256,128);x.fillStyle="#fff";x.fillRect(30,25,45,40);x.fillRect(165,35,25,30);
+  const et=srgb(new THREE.CanvasTexture(cv));et.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(r);s.environment=pm.fromEquirectangular(et).texture;pm.dispose();return{r,s,c}}
+const fit=(v,host)=>{const w=host.clientWidth,h=host.clientHeight;v.r.setSize(w,h);v.c.aspect=w/h;v.c.updateProjectionMatrix()};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+(function story(){
+  const J=$("#journey"),P=$("#pin"),F=$("#flood"),panels=[...document.querySelectorAll(".panel")];
+  const V=window.THREE&&mk();
+  if(!V){document.body.classList.add("flat");return}
+  const{r,s,c}=V,N=panels.length,BG=["#e6f3f4","#f6d9e6","#d6e2c4","#ead6bd","#cfd9b8","#e2ddd3","#e4d7ea","#f3cfe0","#f3e3c3","#c9d8c3","#f4cdc7"];
+  const tub=bath(),orbit=["harmony","aurora","forest","espresso","detox","alchemy","ivory","herbal"].map(bar),hello=group(tub,...orbit);
+  const heroes=[bar("aurora"),bar("forest"),bar("espresso"),bar("alchemy"),bar("ivory"),balm(),pack()].map(m=>group(m,shadow(1.7,-1.4))),scent=group(...heroes);
+  const rings=[[[0xe48fb0,0x222222,0x9b6bb5,0xc98a4b],1],[[0x4f8a45,0x8dbb5a],2],[[0x4a2c1a,0x7a4a28],3],[[0x2b2b2e,0xd9a93c],1],[[0xeee6d6,0x6f6f6c],0],[[0x5fae7a,0xf3e3b0],2]].map(([cols,kind])=>{
+    const geo=kind===1?cube(.3,.3,.3):new THREE.SphereGeometry(.26,14,10),ms=cols.map(x=>M(x)),sc=[[1,1,1],[1,1,1],[.45,1.3,.12],[.75,1,.55]][kind];
+    const g=group(...Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2,d=2.5+i%3*.4,p=mesh(geo,ms[i%ms.length],Math.cos(a)*d,Math.sin(i*2.3)*1.5,Math.sin(a)*d*.7);p.scale.set(...sc);p.rotation.set(i,i*2,i*.7);return p}));scent.add(g);return g});
+  const wood=M(0xb9895f,{roughness:.8}),mould=group(mesh(cube(4.5,.2,2.1),wood,0,-.8),mesh(cube(4.5,1.3,.15),wood,0,-.2,-1),mesh(cube(.15,1.3,2.1),wood,-2.18,-.2),mesh(cube(.15,1.3,2.1),wood,2.18,-.2),mesh(cube(4.5,1.3,.1),M(0xffffff,{transparent:true,opacity:.18}),0,-.2,1));
+  const stream=mesh(cyl(.13,3),M(0xf0ddc8,{roughness:.2}),0,1.6);
+  const slices=[0,1,2,3].map(()=>{const g=group(mesh(cube(1.04,1,1.8),mats("aurora")));g.band=mesh(cube(1.09,1.05,.65),M(0x2f4a38));g.add(g.band);return g});
+  const make=group(mould,stream,...slices),all=group(hello,scent,make),air=bubbles(45);make.rotation.x=.3;s.add(all,air);
+
+  let q=0,mx=0,my=0;const t0=performance.now();
+  const size=()=>{const host=$("#stage");fit(V,host);const phone=host.clientWidth<700;
+    all.scale.setScalar(phone?.6:1);all.position.set(phone?0:2.8,phone?1.5:0,0)};
+  $("#stage").append(r.domElement);size();const roS=new ResizeObserver(size);roS.observe($("#stage"));
+  addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  r.setAnimationLoop(now=>{
+    const t=calm?3:(now-t0)/1000,rect=J.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return;
+    const raw=clamp((64-rect.top)/(rect.height-P.offsetHeight))*(N-1),i=Math.min(Math.floor(raw),N-2),k=clamp((raw-i-.2)/.6),e=k*k*(3-2*k);
+    q+=(i+e-q)*.12;
+    P.style.background=BG[i];F.style.color=BG[i+1];F.style.transform=`translateY(${(1-e)*115}%)`;
+    panels.forEach((p,n)=>p.classList.toggle("on",n===Math.round(i+e)));
+    const m=clamp((q-7)*3),a=1,ease=1;
+    
+    hello.scale.setScalar(tiny(1-q));scent.scale.setScalar(tiny(clamp(q)*(1-m)));make.scale.setScalar(tiny(m));
+    tub.tick(t);tub.rotation.y=Math.sin(t*.5)*.2;tub.scale.setScalar(tiny(clamp(a*2-.8)*1.1));
+    orbit.forEach((o,n)=>{const g=n/8*Math.PI*2+t*.25,R=3.5+(1-ease)*12;o.position.set(Math.cos(g)*R,.4+Math.sin(g*2+t)*.35+Math.sin(g)*.9,Math.sin(g)*1.6);o.scale.setScalar(.45);o.rotation.set((1-ease)*5,Math.sin(t+n)*.5+(1-ease)*5,0)});
+    heroes.forEach((o,x)=>{const d=q-1-x;o.scale.setScalar(tiny(1-Math.abs(d))*1.35);o.position.y=Math.sin(t*1.4)*.12;o.children[0].rotation.set(.05,d*Math.PI*2+Math.sin(t*.7)*.6,.05)});
+    rings.forEach((g,x)=>{g.scale.setScalar(tiny(1-Math.abs(q-1-x)));g.rotation.y=t*.35+q*2});
+    const fill=clamp(q-7),split=clamp(q-8),wrap=clamp(q-9),h=.05+.95*fill;
+    slices.forEach((g,x)=>{g.scale.y=h;g.position.set((x-1.5)*(1.04+split*.4),-.7+h/2+split*.5,0);g.rotation.y=split*.35+wrap*Math.sin(t)*.2;g.band.visible=wrap>.02;g.band.scale.setScalar(tiny(wrap))});
+    mould.position.y=-split*7;mould.visible=split<.98;stream.visible=fill>.02&&fill<.97;
+    air.children.forEach((b,n)=>{b.position.y+=.008+(n%5)*.003;b.position.x+=Math.sin(t+n)*.003;if(b.position.y>6)b.position.y=-6});
+    all.rotation.y+=(mx*.4-all.rotation.y)*.05;all.rotation.x+=(my*.15-all.rotation.x)*.05;
+    r.render(s,c)});
+})();
+
+// draws a scene only while its box is on screen
+function live(V,host,frame){let seen=false;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(host);
+  host.append(V.r.domElement);fit(V,host);const ro3=new ResizeObserver(()=>fit(V,host));ro3.observe(host);
+  V.r.setAnimationLoop(now=>{if(!seen)return;frame(now/1000);V.r.render(V.s,V.c)})}
+
+function controls(V,host){
+  const st={spin:0,tilt:.1,zoom:1,held:false},pts=new Map();let gap=0;
+  const z=f=>st.zoom=Math.max(.7,Math.min(2.6,st.zoom*f));
+  host.onpointerdown=e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);host.setPointerCapture(e.pointerId);st.held=true};
+  host.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];pts.set(e.pointerId,n);
+    if(pts.size===1){st.spin+=(n[0]-o[0])*.012;st.tilt=Math.max(-.6,Math.min(.8,st.tilt+(n[1]-o[1])*.006))}
+    else{const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)z(d/gap);gap=d}};
+  host.onpointerup=host.onpointercancel=e=>{pts.delete(e.pointerId);gap=0;st.held=pts.size>0};
+  const row=document.createElement("div");row.className="zoom";
+  [["Zoom in +",1.25],["Zoom out −",.8]].forEach(([t,f])=>{const b=document.createElement("button");b.type="button";b.className="alt";b.textContent=t;b.onclick=()=>z(f);row.append(b)});
+  host.after(row);return st}
+
+(function viewer(){
+  const V=window.THREE&&mk(),host=$("#view3d");if(!V){$("#viewer").remove();return}
+  V.c.position.set(0,1.8,9);V.c.lookAt(0,0,0);
+  const holder=group(),air=bubbles(14);V.s.add(holder,shadow(2.2,-1.5),air);
+  let item;const st=controls(V,host);
+  const names=()=>["Bath time",...products.map(p=>p.name),"Gift box"];let cur="Bath time";
+  const chips=()=>$("#chips").innerHTML=names().map(x=>{const p=find(x),u=x==="Bath time"?PH.box:x==="Gift box"?PH.batch:p?(img(p.image)||heroImg(p)):"";return `<button data-d3="${esc(x)}" aria-pressed="${x===cur}">${u?`<img src="${esc(u)}" alt="">`:""}<span>${esc(x)}</span></button>`}).join("");
+  show3d=n=>{cur=n;holder.clear();item=n==="Bath time"?bath():n==="Gift box"?pack():model(n);item.scale.setScalar(n==="Bath time"?1:1.35);holder.add(item);st.spin=.4;st.zoom=1;chips()};
+  refreshChips=()=>{if(!names().includes(cur))cur="Bath time";chips()};
+  show3d("Bath time");
+  live(V,host,t=>{if(!st.held&&!calm)st.spin+=.006;V.c.position.set(0,1.8,9).multiplyScalar(1/st.zoom);holder.rotation.set(st.tilt,st.spin,0);if(item.tick&&!calm)item.tick(t);if(!calm)air.children.forEach(b=>{b.position.y+=.008;if(b.position.y>4)b.position.y=-4})});
+})();
+
+(function unpack(){
+  const V=window.THREE&&mk(),host=$("#unpackView");if(!V){$("#unpack").remove();return}
+  const side=M(0xdfe8bd),W=2.3,pn=(w,h,d,m,x,y,z)=>mesh(cube(w,h,d),m,x,y,z);
+  const lid=group(pn(W,.05,1.05,[side,side,face("lid"),side,side,side],0,0,.52));lid.position.set(0,W/2,-.52);
+  const carton=group(pn(W,W,.05,[side,side,side,side,face("box"),side],0,0,.5),pn(W,W,.05,side,0,0,-.5),pn(.05,W,1,side,-W/2,0,0),pn(.05,W,1,side,W/2,0,0),pn(W,.05,1,side,0,-W/2,0),lid);
+  const child=bath(),foam=bubbles(36),world=group(carton,child);V.s.add(world,foam);
+  let soap;const setSoap=k=>{if(soap)world.remove(soap);soap=bar(k);world.add(soap)};
+  $("#soapPick").onchange=e=>setSoap(e.target.value);setSoap($("#soapPick").value);
+  const st=controls(V,host);let p=0,target=0,auto=true,timer=0,last=0,shown=-1;
+  const NAMES=["Packed","Unpack","Lather","Happy bath","Wash with cloth"],PB=$("#steps [data-step=play]"),EACH=2.4,END=EACH*5;const playLabel=()=>{PB.textContent=auto?"❚❚ Pause":timer>=END?"▶ Play again":target>0||timer>0?"▶ Play from here":"▶ Play";PB.setAttribute("aria-pressed",auto)};$("#steps").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.step==="play"){if(auto)auto=false;else{if(timer>=END){timer=0;p=target=0}auto=true}}else{auto=false;target=+b.dataset.step;timer=target*EACH}shown=-1;playLabel()};
+  const ease=k=>k*k*(3-2*k),mix=(a,b,k)=>a+(b-a)*k;
+  live(V,host,t=>{
+    if(t-last>.4){timer=0;p=target=0;auto=true;shown=-1}const dt=Math.min(.05,Math.max(0,t-last));last=t;
+    if(auto){timer+=dt;target=Math.min(4,Math.floor(timer/EACH));if(timer>=END+1.6){timer=0;p=target=0;shown=-1}}
+    p=calm?target:p+Math.max(-dt*.8,Math.min(dt*.8,target-p));
+    if(shown!==target){shown=target;document.querySelectorAll("#steps [data-step]:not([data-step=play])").forEach(b=>b.setAttribute("aria-pressed",b.dataset.step===String(target)));$("#stepNow").innerHTML=`<b>Step ${target+1} of 5</b> · ${NAMES[target]}`;document.querySelectorAll("#stepDots i").forEach((d,n)=>d.className=n<=target?"on":"");playLabel()}
+    const open=clamp(p),go=ease(clamp(p-1)),joy=ease(clamp(p-2)),out=ease(clamp(open*2-1)),rub=clamp(go*2-1)*(1-joy);
+    lid.rotation.x=-2.3*ease(clamp(open*2));
+    carton.scale.setScalar(tiny(1-go));carton.position.set(-go*3,-.6-go,0);carton.visible=go<.99;
+    child.scale.setScalar(tiny(go));child.position.y=-.4;child.mood=joy;child.wash=clamp(p-3);child.lather=clamp((p-1.5)/1.5)*(1-child.wash*.6);child.visible=go>.01;child.tick(calm?0:t*(1+joy*.3));
+    // soap: in the box, lifted out, rubbed on the tummy, then resting on the rim
+    const x=mix(mix(0,.55,go),-1.6,joy),y=mix(mix(-.6+out*2.5,.45,go),.25,joy),z=mix(mix(0,1.35,go),1,joy);
+    soap.position.set(x+Math.sin(t*7)*.3*rub,y+Math.cos(t*7)*.15*rub,z);soap.scale.setScalar(mix(1,.34,go));soap.rotation.set(-joy*1.3,go<.5?Math.sin(t)*.3*out:0,rub*Math.sin(t*5)*.3);
+    const n=Math.round(36*clamp((p-1.4)/1.4));
+    foam.children.forEach((b,i)=>{b.visible=i<n;b.position.y+=.006+i%5*.003;if(b.position.y>4)b.position.y=-1});
+    world.rotation.set(st.tilt,st.spin+(st.held?0:Math.sin(t*.6)*.25*(1-go)),0);
+    V.c.position.set(0,2,11).multiplyScalar(1/(st.zoom*(1+.35*joy)));V.c.position.y+=joy*.5;V.c.lookAt(0,joy*.6,0);
+  });
+})();
+
 (function giftBox(){
-  const host=$("#boxView");if(!host)return;
-  host.style.display="grid";
-  host.style.placeItems="center";
-  host.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
-  host.style.gap="10px";
-  host.style.padding="18px";
-  fillBox=()=>{host.innerHTML=box.length?box.map(name=>{const p=find(name),u=p?(img(p.image)||heroImg(p)):"";return u?`<img src="${esc(u)}" alt="${esc(name)}" style="width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;background:var(--card)">`:`<span style="display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:16px;background:var(--card);font-weight:700">${esc(name)}</span>`}).join(""):`<p style="grid-column:1/-1;text-align:center">Choose items to preview your gift box.</p>`};
-  fillBox();
+  const V=window.THREE&&mk(),host=$("#boxView");if(!V){host.remove();return}
+  V.c.position.set(0,6,7.5);V.c.lookAt(0,0,0);
+  const inside=group(),card=M(0xc99a78),side=M(0x2f4a38);
+  const g=group(mesh(cube(6,.2,4),card,0,-.4),mesh(cube(6,.8,.15),side,0,0,-2),mesh(cube(6,.8,.15),side,0,0,2),mesh(cube(.15,.8,4),side,-3,0),mesh(cube(.15,.8,4),side,3,0),inside);V.s.add(g);
+  fillBox=()=>{inside.clear();box.forEach((name,n)=>{const o=model(name,products.find(p=>p.name===name)?.category);o.scale.setScalar(.72);o.rotation.x=-Math.PI/2;o.position.set((n%3-1)*1.9,0,n<3?-.9:.9);inside.add(o)})};
+  fillBox();live(V,host,t=>g.rotation.y=calm?0:Math.sin(t/2)*.4);
 })();
 // ===== Soap studio: 2D film drawn from the real soap photos =====
 (function studio(){
@@ -885,17 +1141,21 @@ $("#mSeller").onclick=()=>{$("#menu").close();openSeller()};
 let sellerStart=()=>{};
 function openSeller(){$("#catList").innerHTML=[...new Set(products.map(p=>p.category))].map(c=>`<option value="${esc(c)}">`).join("");$("#seller").showModal();sellerStart()}
 (function seller(){
-  const dlg=$("#seller"),f=$("#prodForm"),COLS=["name","category","price","size","stock","image","description","ingredients","directions","warning","shape","color","tag","visible"];
-  let photo="",tab="add";
+  const dlg=$("#seller"),f=$("#prodForm"),host=$("#prev3d"),COLS=["name","category","price","size","stock","image","description","ingredients","directions","warning","shape","color","tag","visible"];
+  let V,holder,st,cur,photo="",tab="add";
   const data=()=>{const e=f.elements;return{name:e.name.value.trim()||"New product",category:e.category.value.trim()||"Handmade soap",price:e.price.value,size:e.size.value,stock:e.stock.value,image:photo,description:e.description.value,ingredients:e.ingredients.value,directions:e.directions.value,warning:e.warning.value,shape:e.shape.value,color:e.color.value,tag:e.tag.value}};
-  sellerStart=()=>{};
-  f.elements.photo.onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.78)};im.src=r.result};r.readAsDataURL(file)};
+  const show=()=>{if(!V)return;holder.clear();cur=custom(data());cur.scale.setScalar(1.3);holder.add(cur)};
+  sellerStart=()=>{if(!V&&window.THREE){V=mk();if(V){V.c.position.set(0,1.8,9);V.c.lookAt(0,0,0);holder=group();V.s.add(holder,shadow(2.2,-1.5));host.append(V.r.domElement);st=controls(V,host);addEventListener("resize",()=>fit(V,host));
+      V.r.setAnimationLoop(now=>{if(!dlg.open||tab!=="add")return;if(!st.held)st.spin+=.008;V.c.position.set(0,1.8,9).multiplyScalar(1/st.zoom);holder.rotation.set(st.tilt,st.spin,0);if(cur&&cur.tick)cur.tick(now/1000);V.r.render(V.s,V.c)})}}
+    if(!V)host.hidden=true;else fit(V,host);show()};
+  f.oninput=e=>{if(e.target.name==="shape"||e.target.name==="color")show()};
+  f.elements.photo.onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);photo=c.toDataURL("image/jpeg",.78);show()};im.src=r.result};r.readAsDataURL(file)};
   $("#tryShop").onclick=()=>{if(!f.reportValidity())return;const d=data();if(products.some(p=>p.name===d.name))return toast("That name already exists");products.push(d);render();dlg.close();$("#shop").scrollIntoView();toast("Added on this device only. Copy the row to publish it.")};
   $("#copyRow").onclick=async()=>{if(!f.reportValidity())return;const d=data();d.visible="yes";const big=d.image.length>45000;if(big)d.image="";
     const row=COLS.map(k=>String(d[k]??"").replace(/[\t\r\n]+/g," ")).join("\t");
     try{await navigator.clipboard.writeText(row);toast(big?"Row copied. Photo is too big for a cell: put a Google Drive link in the image column":"Row copied. Paste it into your Products sheet")}catch(e){prompt("Copy this row",row)}};
   $("#sTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.st;if(k==="bill"){dlg.close();return openBill({},true)}
-    tab=k;$("#sAdd").hidden=k!=="add";$("#statusForm").hidden=k!=="status";document.querySelectorAll("#sTabs button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+    tab=k;$("#sAdd").hidden=k!=="add";$("#statusForm").hidden=k!=="status";document.querySelectorAll("#sTabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(k==="add"&&V)fit(V,host)};
   const sf=$("#statusForm");
   sf.onsubmit=e=>{e.preventDefault();const x=sf.elements;
     wa(`Hi ${x.cname.value||"there"}, an update on your order ${x.id.value.trim()}: ${x.status.value}.${x.courier.value?`\nCourier: ${x.courier.value}`:""}${x.tracking.value?`\nTracking number: ${x.tracking.value}`:""}${x.link.value?`\nTrack here: ${x.link.value}`:""}\n\nMahin’s Happy Tub`,x.phone.value)};
@@ -903,6 +1163,7 @@ function openSeller(){$("#catList").innerHTML=[...new Set(products.map(p=>p.cate
 })();
 </script>
 <script>
+// ===== upgrade: 3D hero, ingredients, combos, motion =====
 {
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(pointer:fine)").matches;
 // --- botanical drawings (100x100) ---
@@ -951,10 +1212,48 @@ document.addEventListener("click",e=>{if(still||!e.target.closest('[data-add],[d
 // --- tilt cards toward the pointer ---
 if(fine&&!still){let cur=null;
   document.addEventListener("pointermove",e=>{const c=e.target.closest(".card,.wcard,.icard,.ccard");if(cur&&cur!==c){cur.style.transform="";cur=null}if(!c)return;cur=c;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateX(${-y*9}deg) rotateY(${x*11}deg) translateY(-4px)`},{passive:true})}
+// --- intro: the 3D bath story, one step at a time ---
+let introY=0;
+function intro3D(){
+  const I=$("#intro"),box=I&&I.querySelector(".reelbox");if(!box||I.hidden||I.classList.contains("i3d")||!window.THREE||(CONFIG.videos||{}).intro)return;
+  const V=mk();if(!V)return;
+  I.classList.add("i3d");const cv=V.r.domElement;cv.className="i3dc";box.prepend(cv);
+  const cap=document.createElement("p");cap.id="i3dCap";cap.setAttribute("aria-live","polite");box.insertAdjacentElement("afterend",cap);
+  const size=()=>fit(V,box);size();addEventListener("resize",size);
+  const side=M(0xdfe8bd),W=2.3,pn=(w,h,d,m,x,y,z)=>mesh(cube(w,h,d),m,x,y,z);
+  const lid=group(pn(W,.05,1.05,[side,side,face("lid"),side,side,side],0,0,.52));lid.position.set(0,W/2,-.52);
+  const carton=group(pn(W,W,.05,[side,side,side,side,face("box"),side],0,0,.5),pn(W,W,.05,side,0,0,-.5),pn(.05,W,1,side,-W/2,0,0),pn(.05,W,1,side,W/2,0,0),pn(W,.05,1,side,0,-W/2,0),lid);
+  const child=bath(),foam=bubbles(36),soap=bar("aurora"),world=group(carton,child,soap);V.s.add(world,foam);
+  const STEPS=["Packed with care","Unbox your soap","Lather up","Happy bath time","Wash and rinse"],EACH=2.6;
+  const ease=k=>k*k*(3-2*k),mix=(a,b,k)=>a+(b-a)*k;let t0=null,last=0,p=0,shown=-1;
+  V.r.setAnimationLoop(now=>{
+    if(I.hidden||I.classList.contains("done")){V.r.setAnimationLoop(null);setTimeout(()=>{V.r.dispose();cv.remove();cap.remove();I.classList.remove("i3d")},800);return}
+    const t=now/1000;if(t0===null)t0=t;const e=t-t0,dt=Math.min(.05,Math.max(0,t-last));last=t;
+    const target=Math.min(4,Math.floor(e/EACH));p+=Math.max(-dt*.9,Math.min(dt*.9,target-p));
+    if(shown!==target){shown=target;cap.textContent=`${target+1}. ${STEPS[target]}`}
+    const end=e>EACH*5;cv.style.opacity=end?0:1;if(end)cap.textContent="Handmade with love";
+    const open=clamp(p),go=ease(clamp(p-1)),joy=ease(clamp(p-2)),out=ease(clamp(open*2-1)),rub=clamp(go*2-1)*(1-joy);
+    lid.rotation.x=-2.3*ease(clamp(open*2));
+    carton.scale.setScalar(tiny(1-go));carton.position.set(-go*3,-.6-go,0);carton.visible=go<.99;
+    child.scale.setScalar(tiny(go));child.position.y=-.4;child.mood=joy;child.wash=clamp(p-3);child.lather=clamp((p-1.5)/1.5)*(1-child.wash*.6);child.visible=go>.01;child.tick(t*(1+joy*.3));
+    const x=mix(mix(0,.55,go),-1.6,joy),y=mix(mix(-.6+out*2.5,.45,go),.25,joy),z=mix(mix(0,1.35,go),1,joy);
+    soap.position.set(x+Math.sin(t*7)*.3*rub,y+Math.cos(t*7)*.15*rub,z);soap.scale.setScalar(mix(1,.34,go));soap.rotation.set(-joy*1.3,go<.5?Math.sin(t)*.3*out:0,rub*Math.sin(t*5)*.3);
+    const n=Math.round(36*clamp((p-1.4)/1.4));
+    foam.children.forEach((b,i)=>{b.visible=i<n;b.position.y+=.006+i%5*.003;if(b.position.y>4)b.position.y=-1});
+    world.rotation.set(.1,Math.sin(t*.6)*.3*(1-go)+Math.sin(t*.4)*.15,0);
+    V.c.position.set(0,2,11).multiplyScalar(1/(1+.35*joy));V.c.position.y+=joy*.5;V.c.lookAt(0,joy*.6,0);
+    V.r.render(V.s,V.c)});
+}
+intro3D();
+const watch=()=>{introY=scrollY;document.querySelectorAll("dialog[open]").forEach(d=>d.close());$("#replay").click();requestAnimationFrame(intro3D)};
+document.addEventListener("click",e=>{if(e.target.closest("[data-intro]"))watch()});
 // --- in-page links: scroll to the section directly, so they work inside any frame ---
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);if(!id||id.startsWith("bill"))return;
   const el=id==="top"?document.body:document.getElementById(id);if(!el)return;e.preventDefault();
   requestAnimationFrame(()=>{document.querySelectorAll("dialog[open]").forEach(d=>d.close());if(id==="top")scrollTo({top:0,behavior:still?"auto":"smooth"});else el.scrollIntoView({behavior:still?"auto":"smooth",block:"start"})})},true);
+// --- intro: scrolling or a key skips it ---
+{const I=$("#intro"),k=$("#skip"),born=performance.now(),shut=()=>{if(performance.now()-born<1200)return;if(!I||I.hidden||I.classList.contains("done"))return;k&&k.click();scrollTo({top:introY,behavior:"instant"})};
+ ["wheel","touchmove","keydown"].forEach(t=>addEventListener(t,shut,{passive:true}))}
 const HD=document.querySelector("header");addEventListener("scroll",()=>HD&&HD.classList.toggle("scrolled",scrollY>10),{passive:true});
 ICO.all();
 // --- reveal on scroll and progress bar ---
@@ -965,6 +1264,19 @@ document.querySelectorAll(".rv:not(.in)").forEach(e=>io.observe(e));
 let rq=0;const chk=()=>{rq=0;document.querySelectorAll(".rv:not(.in)").forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*1.05&&r.bottom>-50)e.classList.add("in")})};
 addEventListener("scroll",()=>{if(!rq)rq=requestAnimationFrame(chk)},{passive:true});addEventListener("resize",chk);setTimeout(chk,600);document.addEventListener("click",()=>setTimeout(chk,700),true);
 const bar_=$("#prog");addEventListener("scroll",()=>{const h=document.documentElement;bar_.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)})`},{passive:true});
+// --- 3D hero: floating CSS soap cubes, bubbles, leaves and petals (light on any computer) ---
+(function heroFX(){
+  const host=$("#heroGL");if(!host)return;
+  const S=[[6,14,"aurora",1],[16,78,"forest",.9],[44,8,"espresso",.7],[90,16,"harmony",1],[93,70,"alchemy",.95],[60,90,"ivory",.75],[52,80,"herbal",.6],[58,22,"detox",.6]];
+  const cube=k=>{const u=PH[k];if(!u)return"";const W=70,H=68,D=30;
+    return[[W,H,`translateZ(${D/2}px)`,1],[W,H,`rotateY(180deg) translateZ(${D/2}px)`,.85],[D,H,`rotateY(90deg) translateZ(${W/2}px)`,.75],[D,H,`rotateY(-90deg) translateZ(${W/2}px)`,.7],[W,D,`rotateX(90deg) translateZ(${H/2}px)`,1.1],[W,D,`rotateX(-90deg) translateZ(${H/2}px)`,.6]]
+      .map(([a,b,t,l])=>`<i style="width:${a}px;height:${b}px;left:${-a/2}px;top:${-b/2}px;transform:${t};filter:brightness(${l});background-image:url('${u}')"></i>`).join("")};
+  const leaf=(c)=>`<svg viewBox="0 0 100 100"><path d="M50 94C18 70 18 28 50 6c32 22 32 64 0 88Z" fill="${c}"/><path d="M50 90V16" stroke="#2f4a38" stroke-width="3" opacity=".5"/></svg>`;
+  host.innerHTML=S.map(([x,y,k,s],i)=>`<span class="fs${i>5?" far":""}" style="left:${x}%;top:${y}%;--s:${s};--d:${-i*1.3}s;--t:${6+i%3*1.5}s"><span class="cb" style="--r:${14+i%4*5}s;--dir:${i%2?1:-1}">${cube(k)}</span></span>`).join("")
+    +Array.from({length:14},(_,i)=>`<span class="lf" style="left:${i*7.3%98}%;--d:${-i*1.7}s;--t:${11+i%5*2}s;--z:${18+i*7%22}px">${leaf(["#6fa86a","#8dbb5a","#59b38a","#f4cdc7","#e8a9a2","#a98bd0"][i%6])}</span>`).join("")
+    +Array.from({length:16},(_,i)=>`<span class="hb" style="left:${i*6.1%97}%;--d:${-i*.9}s;--t:${8+i%4*2}s;--z:${8+i*5%26}px"></span>`).join("");
+  if(fine&&!still)addEventListener("pointermove",e=>{host.style.setProperty("--mx",(e.clientX/innerWidth-.5).toFixed(3));host.style.setProperty("--my",(e.clientY/innerHeight-.5).toFixed(3))},{passive:true});
+})();
 }
 </script>
 </body>
