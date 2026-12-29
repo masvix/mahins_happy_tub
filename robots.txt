@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://happytub.thehouseofmahins.com/sitemap.xml
